@@ -9,6 +9,9 @@ logger.info(chalk.blue(`GT插件${Version.version}载入成功^_^`))
 logger.info(chalk.blue(`作者-wuliya`))
 logger.info(chalk.blue(`---------------------`));
 
+if (!fs.existsSync('./plugins/GT-Manual-Plugin/config'))
+  fs.mkdir('./plugins/GT-Manual-Plugin/config')
+
 const files = fs
   .readdirSync('./plugins/GT-Manual-Plugin/apps')
   .filter((file) => file.endsWith('.js'))
