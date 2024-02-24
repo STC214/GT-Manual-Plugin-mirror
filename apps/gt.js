@@ -10,26 +10,26 @@ export class bbsVerification extends plugin {
       namespace: 'GT插件',
       handler: [
         {
-          dsc: 'mys请求错误处理',
           key: 'mys.req.err',
+          dsc: 'mys请求错误处理',
           fn: 'mysReqErrHandler'
         }
       ],
       rule: [
         {
-          dsc: '米游社手动签到',
           reg: '^#*(原神|星铁|米游社)?签到(.*)$',
+          dsc: '米游社手动签到',
           fnc: 'sign'
         },
         {
-          dsc: '重新连接WebSocket',
           reg: '^#(GT|gt)重连ws$',
+          dsc: '重新连接WebSocket',
           fnc: 'reconnection',
           permission: 'master'
         },
         {
-          dsc: '刷新米游社验证',
           reg: '^#(GT|gt)验证$',
+          dsc: '刷新米游社验证',
           fnc: 'bbsVerify'
         }
       ]
@@ -95,12 +95,12 @@ export class bbsVerification extends plugin {
 	 Tools.connectWebSocket();
 	  await new Promise((resolve) => {
 	    Tools.ws.onopen = () => {
-	      console.log('连接成功');
+	      logger.info('连接成功');
 	      resolve();
 	    };
 	  });	
 	  if (!Tools.ws) {
-	    console.log('连接失败');
+	    logger.info('连接失败');
 	    return false;
 	  }
 	}

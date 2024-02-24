@@ -4,7 +4,8 @@ import Cfg from '../Cfg.js'
 export default async function (path, params, cfg) {
     let { e } = cfg
     if (!e.runtime) {
-        console.log('未找到e.runtime，请升级至最新版Yunzai')
+        logger.error('未找到e.runtime，请升级至最新版Yunzai')
+        return {}
     }
     return e.runtime.render('GT-Manual-Plugin', path, params, {
         retType: cfg.retMsgId ? 'msgId' : 'default',

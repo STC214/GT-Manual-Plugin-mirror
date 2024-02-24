@@ -1,7 +1,7 @@
 {
   "name": "gt-manual-plugin",
-  "version": "1.7",
-  "author": "wuliya",
+  "version": "1.8",
+  "author": "wuliya sky-summer",
   "description": "米游社手动验证/签到插件",
   "type": "module",
   "dependencies": {

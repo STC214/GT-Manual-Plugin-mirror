@@ -42,7 +42,7 @@ let Data = {
       try {
         return JSON.parse(fs.readFileSync(`${root}/${file}`, 'utf8'))
       } catch (e) {
-        console.log(e)
+        logger.error(e)
       }
     }
     return {}
@@ -66,7 +66,7 @@ let Data = {
         return JSON.parse(txt)
       }
     } catch (e) {
-      console.log(e)
+      logger.error(e)
     }
     return {}
   },
@@ -85,7 +85,7 @@ let Data = {
         let data = await import(`file://${root}/${file}?t=${new Date() * 1}`)
         return data || {}
       } catch (e) {
-        console.log(e)
+        logger.error(e)
       }
     }
     return {}
@@ -101,11 +101,11 @@ let Data = {
   },
 
   async importCfg(key) {
-    let sysCfg = await Data.importModule(`config/system/${key}_system.js`)
+    let sysCfg = await Data.importModule(`def/system/${key}_system.js`)
     let diyCfg = await Data.importModule(`config/${key}.js`)
     if (diyCfg.isSys) {
-      console.error(`GT-Manual-Plugin: config/${key}.js无效，已忽略`)
-      console.error(`如需配置请复制config/${key}_default.js为config/${key}.js，请勿复制config/system下的系统文件`)
+      logger.error(`GT-Manual-Plugin: config/${key}.js无效，已忽略`)
+      logger.error(`如需配置请复制def/${key}_default.js为config/${key}.js，请勿复制def/system下的系统文件`)
       diyCfg = {}
     }
     return {

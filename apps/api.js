@@ -2,6 +2,19 @@ import plugin from "../../../lib/plugins/plugin.js";
 import fs from "fs";
 import yaml from "js-yaml";
 
+
+const configPath = "./plugins/GT-Manual-Plugin/config/";
+const configDef = "./plugins/GT-Manual-Plugin/def/";
+
+// 合并配置文件
+let defset = yaml.load(fs.readFileSync(configDef + "api.yaml", "utf8"));
+let userset = yaml.load(fs.readFileSync(configPath + "api.yaml", "utf8"));
+const api_list = [...defset, ...userset]
+
+// 正则
+const ApiReg = new RegExp(`^#*[Gg][Tt]使用接口[1-${api_list.length}]$`)
+
+
 export class api extends plugin {
   constructor() {
     super({
@@ -10,48 +23,23 @@ export class api extends plugin {
       priority: 33700,
       rule: [
         {
-          reg: /^#*(GT|gt)使用接口1$/,
-          fnc: "api1",
-        },
-        {
-          reg: /^#*(GT|gt)使用接口2$/,
-          fnc: "api2",
-        },
-        {
-          reg: /^#*(GT|gt)使用接口3$/,
-          fnc: "api3",
-        },
-      ],
-    });
-
-    this.configPath = "./plugins/GT-Manual-Plugin/config/gt.yaml";
+          reg: ApiReg,
+          fnc: "api",
+        }
+      ]
+    })
   }
 
-  async api1() {
-    if (!this.e.isMaster) return false;
+  async api(e) {
+    if (!e.isMaster) return false;
 
-    let config = yaml.load(fs.readFileSync(this.configPath, "utf8"));
-    config.verifyAddr = "https://gt.wuliya.icu/GTest/register?key=wuliya";
-    config.signAddr = "wss://gt.wuliya.icu/mysSign?key=wuliya";
-    fs.writeFileSync(this.configPath, yaml.dump(config));
-    await this.reply("已将GT接口替换为接口1，请重启云崽后生效", true);
-  }
+    let index = Number(e.msg.replace(/^#*[Gg][Tt]使用接口/, "").trim()) - 1
+    if (!api_list?.[index]) return await e.reply("接口不存在", true)
+    let config = yaml.load(fs.readFileSync(configPath + "gt.yaml", "utf8"));
 
-  async api2() {
-    if (!this.e.isMaster) return false;
-    let config = yaml.load(fs.readFileSync(this.configPath, "utf8"));
-    config.verifyAddr = "http://gt.yunzai.icu/GTest/register?key=免费开源项目-您如果是交易获得则是被骗-请及时退款并举报";
-    config.signAddr = "ws://gt.yunzai.icu/mysSign?key=免费开源项目-您如果是交易获得则是被骗-请及时退款并举报";
-    fs.writeFileSync(this.configPath, yaml.dump(config));
-    await this.reply("已将GT接口替换为接口2,请重启云崽后生效", true);
-  }
-
-  async api3() {
-    if (!this.e.isMaster) return false;
-    let config = yaml.load(fs.readFileSync(this.configPath, "utf8"));
-    config.verifyAddr = "http://v407.qingvps.cn:10099/GTest/register?key=biscuit";
-    config.signAddr = "ws://gt.yunzai.icu/my";
-    fs.writeFileSync(this.configPath, yaml.dump(config));
-    await this.reply("已将GT接口替换为接口2,请重启云崽后生效", true);
+    config.verifyAddr = api_list[index].verifyAddr;
+    config.signAddr = api_list[index].signAddr;
+    fs.writeFileSync(configPath + "gt.yaml", yaml.dump(config));
+    await e.reply(`已将GT接口替换为接口${index + 1}，请重启云崽后生效`, true);
   }
 }

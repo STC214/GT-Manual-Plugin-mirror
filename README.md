@@ -1,6 +1,5 @@
 # GT-Manual-Plugin
-![动态访问量](https://count.kjchmc.cn/get/@GT-Manual-Plugin?theme=rule34)<br>
-[![Gitee](https://img.shields.io/badge/GT--Manual--Plugin-1?style=for-the-badge&logo=gitee&color=rgb(218%2C16%2C30))](https://gitee.com/wuliya336/GT-Manual-Plugin)[![Github](https://img.shields.io/badge/GT--Manual--Plugin-1?style=for-the-badge&logo=github&color=rgb(0%2C0%2C0))](https://github.com/wuliya336/GT-Manual-Plugin)[![Gitee Version](https://img.shields.io/github/package-json/v/shiwuliya/GT-Manual-Plugin/main?logo=gitee&label=GT-Manual-Plugin)](https://gitee.com/wuliya336/GT-Manual-Plugin)[![GitHub Version](https://img.shields.io/github/package-json/v/shiwuliya/GT-Manual-Plugin/main?logo=github&label=GT-Manual-Plugin)](https://github.com/wuliya336/GT-Manual-Plugin)<br>
+
 `GT-Manual-Plugin`是一个`Yunzai-Bot`的扩展插件，提供米游社手动签到,手动验证功能<br>
 
 ---
@@ -23,15 +22,8 @@
 
 // 使用gitee
 ```
-git clone --depth=1 https://gitee.com/wuliya336/GT-Manual-Plugin.git ./plugins/GT-Manual-Plugin/
-pnpm install --filter=GT-Manual-plugin
-```
-// 使用github
-
-
-```
-git clone --depth=1 https://github.com/wuliya336/GT-Manual-Plugin.git ./plugins/GT-Manual-Plugin/
-pnpm install --filter=GT-Manual-plugin
+git clone --depth=1 https://gitee.com/sky-summer/GT-Manual-Plugin ./plugins/GT-Manual-Plugin/
+pnpm install
 ```
 
 

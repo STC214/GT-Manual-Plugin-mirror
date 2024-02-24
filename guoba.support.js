@@ -8,15 +8,15 @@ import path from 'path'
 export function supportGuoba() {
 
   let allGroup = [];
-  Bot.gl.forEach((v, k) => { allGroup.push({label: `${v.group_name}(${k})`, value: k}); });
+  Bot.gl.forEach((v, k) => { allGroup.push({ label: `${v.group_name}(${k})`, value: k }); });
 
   return {
     pluginInfo: {
       name: 'gt-Manual-plugin',
       title: 'GT-Manual-Plugin',
-      author: '@shiwuliya',
-      authorLink: 'https://github.com/shiwuliya',
-      link: 'https://github.com/wuliya336/GT-Manual-Plugin',
+      author: '@shiwuliya @sky-summer',
+      authorLink: 'https://gitee.com/sky-summer',
+      link: 'https://gitee.com/sky-summer/GT-Manual-Plugin',
       isV3: true,
       isV2: false,
       description: '米游社手动验证',
@@ -40,10 +40,10 @@ export function supportGuoba() {
           component: 'Select',
           componentProps: {
             options: [
-              {label: '关闭', value: 0},
-              {label: '开启', value: 1},
-              {label: '仅原神', value: 2},
-              {label: '仅星铁', value: 3},
+              { label: '关闭', value: 0 },
+              { label: '开启', value: 1 },
+              { label: '仅原神', value: 2 },
+              { label: '仅星铁', value: 3 },
             ],
             placeholder: '请选择手动验证模式',
           },
@@ -56,11 +56,11 @@ export function supportGuoba() {
           component: 'Select',
           componentProps: {
             options: [
-              {label: '关闭', value: 0},
-              {label: '开启', value: 1},
+              { label: '关闭', value: 0 },
+              { label: '开启', value: 1 },
             ],
             placeholder: '请选择开启手动签到功能',
-        },
+          },
         },
         {
           field: 'gt.verifyAddr',
@@ -99,11 +99,11 @@ export function supportGuoba() {
           },
         },
       ],
-      getConfigData () {
+      getConfigData() {
         return setting.merge()
       },
       // 设置配置的方法（前端点确定后调用的方法）
-      setConfigData (data, { Result }) {
+      setConfigData(data, { Result }) {
         let config = {}
         for (let [keyPath, value] of Object.entries(data)) {
           lodash.set(config, keyPath, value)
