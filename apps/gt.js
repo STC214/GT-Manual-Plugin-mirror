@@ -2,8 +2,9 @@ import md5 from 'md5'
 import lodash from 'lodash'
 import Tools from '../model/sign&&verify.js'
 
+
 export class bbsVerification extends plugin {
-  constructor (e) {
+  constructor(e) {
     super({
       name: 'GT插件',
       priority: -(9 ** 9),
@@ -36,7 +37,7 @@ export class bbsVerification extends plugin {
     })
   }
 
-  async mysReqErrHandler (e, options, reject) {
+  async mysReqErrHandler(e, options, reject) {
     let { mysApi, type, data } = options
     let retcodeError = [1034, 5003, 10035]
     let cfg = Tools.Cfg
@@ -62,7 +63,7 @@ export class bbsVerification extends plugin {
     return verify ? await mysApi.getData(type, data) : options.res
   }
 
-  getUrl (type, data = {}) {
+  getUrl(type, data = {}) {
     let urlMap = {
       ...this.apiTool.getUrlMap({ ...data, deviceId: this.device }),
       createVerification: {
@@ -87,23 +88,23 @@ export class bbsVerification extends plugin {
     return { url, headers, body }
   }
 
-  async sign (e) {
+  async sign(e) {
     let msg = e.msg.replace(/＃|#|原神|星铁|米游社|签到/g, '')
     e.user_id = e.at || (msg && Number(msg)) || e.user_id
     let key = md5(e.user_id)
-	if (!Tools.ws) {
-	 Tools.connectWebSocket();
-	  await new Promise((resolve) => {
-	    Tools.ws.onopen = () => {
-	      logger.info('连接成功');
-	      resolve();
-	    };
-	  });	
-	  if (!Tools.ws) {
-	    logger.info('连接失败');
-	    return false;
-	  }
-	}
+    if (!Tools.ws) {
+      Tools.connectWebSocket();
+      await new Promise((resolve) => {
+        Tools.ws.onopen = () => {
+          logger.info('连接成功');
+          resolve();
+        };
+      });
+      if (!Tools.ws) {
+        logger.info('连接失败');
+        return false;
+      }
+    }
     this.mysUsers = this.mysUsers || {}
     Tools.mysUsers = this.mysUsers
     Tools.MysUser = e.runtime.MysUser
@@ -118,7 +119,7 @@ export class bbsVerification extends plugin {
     if (link) await e.reply(`米游社签到\n${link}`, true, { recallMsg: 30 })
   }
 
-  getUidsData (key, user_id) {
+  getUidsData(key, user_id) {
     let uids = []
     let mysUsers = this.mysUsers[key]
     lodash.forEach(mysUsers, ds => {
@@ -129,12 +130,12 @@ export class bbsVerification extends plugin {
     return uids
   }
 
-  reconnection (e) {
+  reconnection(e) {
     Tools.connectWebSocket()
     e.reply(Tools.ws ? '重连成功~' : '重连失败~')
   }
 
-  async bbsVerify (e) {
+  async bbsVerify(e) {
     let user = await e.runtime.NoteUser.create(e.user_id)
     let mysUser = user.getMysUser()
     if (!user.hasCk) {

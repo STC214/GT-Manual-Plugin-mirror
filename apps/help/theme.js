@@ -3,7 +3,7 @@ import fs from 'fs'
 import { Data } from '../../components/index.js'
 
 let HelpTheme = {
-  async getThemeCfg (theme, exclude) {
+  async getThemeCfg(theme, exclude) {
     let dirPath = './plugins/GT-Manual-Plugin/resources/help/theme/'
     let ret = []
     let names = []
@@ -32,7 +32,7 @@ let HelpTheme = {
       style: (await Data.importModule(`resources/help/theme/${name}/config.js`)).style || {}
     }
   },
-  async getThemeData (diyStyle, sysStyle) {
+  async getThemeData(diyStyle, sysStyle) {
     let helpConfig = lodash.extend({}, sysStyle, diyStyle)
     let colCount = Math.min(5, Math.max(parseInt(helpConfig?.colCount) || 3, 2))
     let colWidth = Math.min(500, Math.max(100, parseInt(helpConfig?.colWidth) || 265))

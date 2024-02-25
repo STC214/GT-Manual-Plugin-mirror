@@ -43,7 +43,7 @@ pnpm install
 对着机器人发送`#GT使用接口(1|2|3)`即可，目前仅有三个接口<br>
 接下来重启机器人生效<br>
 支持使用自己搭建的接口，将地址按`def/api.yaml`中的格式写到`config/api.yaml即可`<br>
-后续将会添加用指令配置
+后续将会添加指令配置
 # 说明
 - 不支持[Yunzai-Bot](https://gitee.com/yoimiya-kokomi/Yunzai-Bot)<br>
 - 支持[Miao-Yunzai](https://gitee.com/yoimiya-kokomi/Miao-Yunzai)<br>
