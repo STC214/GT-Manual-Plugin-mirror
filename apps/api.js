@@ -41,6 +41,8 @@ export class api extends plugin {
       num++
     }
 
+    if (api_list[num - 1]?.name) num = api_list[num - 1].name
+
     let verify = {
       0: "关闭",
       1: "开启",
@@ -54,6 +56,7 @@ export class api extends plugin {
     ]
     if (e?.friend) {
       msg.push("验证链接：")
+      if (config.name) msg.push(`  - ${config.name}`)
       msg.push(`  - ${config.verifyAddr}`)
       msg.push(`  - ${config.signAddr}`)
     }
@@ -77,9 +80,10 @@ export class api extends plugin {
     if (!api_list?.[index]?.signAddr) return await e.reply("接口不存在", true)
     let config = yaml.load(fs.readFileSync(this.configPath + "gt.yaml", "utf8"));
 
+    if (api_list[index]?.name) config.name = api_list[index].name
     config.verifyAddr = api_list[index].verifyAddr;
     config.signAddr = api_list[index].signAddr;
     fs.writeFileSync(this.configPath + "gt.yaml", yaml.dump(config));
-    await e.reply(`已将GT接口替换为接口${index + 1}，请重启云崽后生效`, true);
+    await e.reply(`已将GT接口替换为接口[${api_list[index]?.name || index + 1}]，请重启云崽后生效`, true);
   }
 }
