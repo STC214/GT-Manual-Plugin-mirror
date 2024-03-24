@@ -7,7 +7,7 @@ export class bbsVerification extends plugin {
   constructor(e) {
     super({
       name: 'GT插件',
-      priority: -(9 ** 9),
+      priority: -1145,
       namespace: 'GT插件',
       handler: [
         {
@@ -43,11 +43,11 @@ export class bbsVerification extends plugin {
     let cfg = Tools.Cfg
 
     if (
-      !retcodeError.includes(options.res.retcode) ||
       cfg.blackList.includes(e.user_id) ||
       !(cfg.verify && cfg.verifyAddr) ||
       (cfg.verify == 3 && !e.isSr) ||
-      (cfg.verify == 2 && e.isSr)
+      (cfg.verify == 2 && e.isSr) ||
+      !retcodeError.includes(options.res.retcode)
     ) return reject()
 
     /** isVerify */
