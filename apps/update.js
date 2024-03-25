@@ -20,7 +20,7 @@ export class update extends plugin {
       priority: 336,
       rule: [
         {
-          reg: "^#*GT(插件)?(强制)?更新$",
+          reg: "^#*[Gg][Tt](插件)?(强制)?更新$",
           fnc: "update",
         },
       ],

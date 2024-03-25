@@ -10,7 +10,7 @@ logger.info(chalk.blue(`作者-wuliya`))
 logger.info(chalk.blue(`---------------------`));
 
 if (!fs.existsSync('./plugins/GT-Manual-Plugin/config'))
-  fs.mkdir('./plugins/GT-Manual-Plugin/config')
+  fs.mkdirSync('./plugins/GT-Manual-Plugin/config')
 
 const files = fs
   .readdirSync('./plugins/GT-Manual-Plugin/apps')

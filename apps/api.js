@@ -41,7 +41,8 @@ export class api extends plugin {
     let msg = ["-------GT接口列表-------"];
     let num = 1;
     for (let i of api_list) {
-      msg.push(`${num}.${i?.name || i.verifyAddr}`);
+      let res = await this.checkLink(i.verifyAddr);
+      msg.push(`${num}.${i?.name || i.verifyAddr}：${res ? res : "否"}`);
       num++;
     }
     if (msg.length <= 1) await e.reply("暂无接口");
@@ -132,7 +133,7 @@ export class api extends plugin {
       let start = Date.now()
       const res = await fetch(url, { signal: controller.signal });
       if (res.ok) {
-        return `${Date.now() - start}毫秒`
+        return `${Date.now() - start}ms`
       } else {
         logger.warn(`[GT接口][${url}] ${res.status} ${res.statusText}`)
         return false
