@@ -1,4 +1,5 @@
 import { Version } from './components/index.js'
+import setting from "./model/setting.js";
 import fs from 'node:fs'
 import chalk from 'chalk'
 
@@ -11,6 +12,9 @@ logger.info(chalk.blue(`---------------------`));
 
 if (!fs.existsSync('./plugins/GT-Manual-Plugin/config'))
   fs.mkdirSync('./plugins/GT-Manual-Plugin/config')
+
+// 初始化配置
+setting.initCfg()
 
 const files = fs
   .readdirSync('./plugins/GT-Manual-Plugin/apps')

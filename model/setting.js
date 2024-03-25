@@ -18,8 +18,6 @@ class Setting {
 
     /** 监听文件 */
     this.watcher = { config: {}, defSet: {} }
-
-    this.initCfg()
   }
 
   /** 初始化配置 */
