@@ -106,7 +106,8 @@ export class api extends plugin {
     api_list = [...new Set(api_list.map(JSON.stringify))].map(JSON.parse);
 
     let index = Number(e.msg.replace(/^#*[Gg][Tt]使用接口/, "").trim()) - 1;
-    if (!api_list?.[index]?.signAddr) return await e.reply("接口不存在", true);
+    if (!api_list?.[index]?.verifyAddr) return await e.reply("接口不存在", true);
+    if (!api_list?.[index]?.signAddr) await e.reply("签到地址不存在将无法进行签到")
     let config = yaml.load(fs.readFileSync(this.configPath + "gt.yaml", "utf8"));
 
     if (api_list[index]?.name) config.name = api_list[index].name;
