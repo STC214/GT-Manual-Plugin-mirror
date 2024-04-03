@@ -23,7 +23,7 @@
 // 使用gitee
 ```
 git clone --depth=1 https://gitee.com/sky-summer/GT-Manual-Plugin ./plugins/GT-Manual-Plugin/
-pnpm install
+pnpm install --filter=GT-Manual-plugin
 ```
 
 
@@ -40,7 +40,7 @@ pnpm install
 ![帮助图](https://www.freeimg.cn/i/2024/01/22/65ae4e891edb6.jpg)<br>
 
 ## 使用第三方接口
-对着机器人发送`#GT使用接口(1|2|3)`即可，目前仅有三个接口<br>
+对着机器人发送`#GT使用接口(1|2|3)`即可，目前仅收集到三个接口<br>
 接下来重启机器人生效<br>
 支持使用自己搭建的接口，将地址按`def/api.yaml`中的格式写到`config/api.yaml即可`<br>
 后续将会添加指令配置
@@ -63,8 +63,3 @@ pnpm install
 * [Yunzai-V3](https://github.com/yoimiya-kokomi/Yunzai-Bot) ：Yunzai V3 - 喵喵维护版（使用 icqq）
 * [Yunzai-V3](https://gitee.com/Le-niao/Yunzai-Bot) ：Yunzai V3 - 乐神原版（使用 oicq）
 * [米游社接口服务](https://gitee.com/QQ1146638442/GT-Manual) ：米游社手动验证接口服务
-
-# 捐赠
-* 请我喝杯咖啡吧
-![支付宝](https://www.freeimg.cn/i/2024/01/13/65a22b52b8fd3.jpg)<br>
-![微信](https://www.freeimg.cn/i/2024/01/13/65a22b531903d.png)<br>
