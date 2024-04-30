@@ -41,7 +41,7 @@ pnpm install --filter=GT-Manual-plugin
 ![帮助图](https://www.freeimg.cn/i/2024/01/22/65ae4e891edb6.jpg)<br>
 
 ## 使用第三方接口
-对着机器人发送`#GT使用接口(1|2|3)`即可，目前仅收集到三个接口<br>
+对着机器人发送`#GT使用接口(1|2|3|4)`即可，目前仅收集到四个接口<br>
 接下来重启机器人生效<br>
 支持使用自己搭建的接口，将地址按`def/api.yaml`中的格式写到`config/api.yaml即可`<br>
 后续将会添加指令配置
