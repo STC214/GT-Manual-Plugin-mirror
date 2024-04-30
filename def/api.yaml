@@ -2,9 +2,15 @@
 - name: 'XMORANGE'
   verifyAddr: "https://gt.wuliya.icu/GTest/register?key=wuliya"
   signAddr: "wss://gt.wuliya.icu/mysSign?key=wuliya"
+
 - name: 'XxxX'
   verifyAddr: "http://gt.qsign.icu/GTest/register?key=免费开源项目-您如果是交易获得则是被骗-请及时退款并举报"
   signAddr: "ws://gt.qsign.icu/mysSign?key=免费开源项目-您如果是交易获得则是被骗-请及时退款并举报"
+
 - name: 'Yummy-cookie'
   verifyAddr: "http://v407.qingvps.cn:10099/GTest/register?key=biscuit"
   signAddr: "ws://gt.qsign.icu/my"
+
+- name: 'xyz'
+  verifyAddr: 'https://renranwrong.top/GTest/register?key=114514'
+  signAddr: 'wss://renranwrong.top/mysSign?key=114514'

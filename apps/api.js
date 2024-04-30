@@ -33,35 +33,29 @@ export class api extends plugin {
   async list(e) {
     if (!e.isMaster) return false;
 
-    // 合并配置文件
-    let defset = yaml.load(fs.readFileSync(this.configDef + "api.yaml", "utf8"));
-    let userset = yaml.load(fs.readFileSync(this.configPath + "api.yaml", "utf8"));
-    let api_list = [...defset, ...userset];
-    api_list = [...new Set(api_list.map(JSON.stringify))].map(JSON.parse);
-
+    let api_list = this.list_api();
     let msg = ["-------GT接口列表-------"];
     let num = 1;
+
+    if (api_list.length <= 0) await e.reply("暂无接口");
+    else await e.reply("检测可用性中，请稍后。。。");
+
     for (let i of api_list) {
       let res = await this.checkLink(i.verifyAddr);
       msg.push(`${num}.${i?.name || i.verifyAddr}：${res ? res : "否"}`);
       num++;
     }
-    if (msg.length <= 1) await e.reply("暂无接口");
+    if (msg.length <= 0) await e.reply("接口测试失败");
     else await e.reply(msg.join("\n\n"));
   }
 
   async info(e) {
     if (!e.isMaster) return false;
 
-    // 合并配置文件
-    let defset = yaml.load(fs.readFileSync(this.configDef + "api.yaml", "utf8"));
-    let userset = yaml.load(fs.readFileSync(this.configPath + "api.yaml", "utf8"));
-    let api_list = [...defset, ...userset];
-    api_list = [...new Set(api_list.map(JSON.stringify))].map(JSON.parse);
-
+    let api_list = this.list_api()
     let config = yaml.load(fs.readFileSync(this.configPath + "gt.yaml", "utf8"));
-
     let num = 1;
+
     for (let i of api_list) {
       if (i?.signAddr == config.signAddr) break;
       num++;
@@ -99,13 +93,9 @@ export class api extends plugin {
   async change(e) {
     if (!e.isMaster) return false;
 
-    // 合并配置文件
-    let defset = yaml.load(fs.readFileSync(this.configDef + "api.yaml", "utf8"));
-    let userset = yaml.load(fs.readFileSync(this.configPath + "api.yaml", "utf8"));
-    let api_list = [...defset, ...userset];
-    api_list = [...new Set(api_list.map(JSON.stringify))].map(JSON.parse);
-
+    let api_list = this.list_api();
     let index = Number(e.msg.replace(/^#*[Gg][Tt]使用接口/, "").trim()) - 1;
+
     if (!api_list?.[index]?.verifyAddr) return await e.reply("接口不存在", true);
     if (!api_list?.[index]?.signAddr) await e.reply("签到地址不存在将无法进行签到")
     let config = yaml.load(fs.readFileSync(this.configPath + "gt.yaml", "utf8"));
@@ -134,17 +124,26 @@ export class api extends plugin {
     }, timeoutTime * 1000);
 
     try {
-      let start = Date.now()
+      let start = Date.now();
       const res = await fetch(url, { signal: controller.signal });
       if (res.ok) {
-        return `${Date.now() - start}ms`
+        return `${Date.now() - start}ms`;
       } else {
-        logger.warn(`[GT接口][${url}] ${res.status} ${res.statusText}`)
-        return false
+        logger.warn(`[GT接口][${url}] ${res.status} ${res.statusText}`);
+        return false;
       }
     } catch (error) {
-      logger.warn("[GT接口][检查链接是否可访问]", error)
-      return false
+      logger.warn("[GT接口][检查链接是否可访问]", error);
+      return false;
     }
+  }
+
+  list_api() {
+    // 合并配置文件
+    let defset = yaml.load(fs.readFileSync(this.configDef + "api.yaml", "utf8"));
+    let userset = yaml.load(fs.readFileSync(this.configPath + "api.yaml", "utf8"));
+    let api_list = [...defset, ...userset];
+    api_list = [...new Set(api_list.map(JSON.stringify))].map(JSON.parse);
+    return api_list;
   }
 }
