@@ -28,6 +28,11 @@ class Tools {
   }
 
   connectWebSocket() {
+    if (!this.Cfg?.signAddr) {
+      logger.warn("[GT-Manual] 签到地址不存在")
+      this.ws = null
+      return false
+    }
     this.ws = new WebSocket(this.Cfg.signAddr)
     this.ws.on('error', logger.error)
     this.ws.on('open', () => logger.mark('[GT-Manual] WebSocket已连接'))

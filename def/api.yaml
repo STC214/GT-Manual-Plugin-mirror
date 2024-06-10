@@ -9,7 +9,7 @@
 
 - name: 'Yummy-cookie'
   verifyAddr: "http://v407.qingvps.cn:10099/GTest/register?key=biscuit"
-  signAddr: "ws://gt.qsign.icu/my"
+  signAddr: "ws://v407.qingvps.cn:10099/mysSign?key=biscuit"
 
 - name: 'xyz'
   verifyAddr: 'https://renranwrong.top/GTest/register?key=114514'
