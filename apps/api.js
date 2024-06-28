@@ -35,7 +35,7 @@ export class api extends plugin {
     let msg = ["-------GT接口列表-------"]
     let num = 1
 
-    if (api_list.length <= 0) await e.reply("暂无接口")
+    if (api_list.length <= 0) return await e.reply("暂无接口")
     else await e.reply("检测可用性中，请稍后。。。")
 
     for (let i of api_list) {
@@ -52,12 +52,16 @@ export class api extends plugin {
 
     let api_list = this.list_api()
     let config = yaml.load(fs.readFileSync(this.configPath + "gt.yaml", "utf8"))
-    let name = "未知接口"
+    let name = 1
 
     for (let i of api_list) {
-      if (i.signAddr === config.signAddr) {
-        name = i.name
+      if (i.verifyAddr === config.verifyAddr) {
+        if (i?.name) {
+          name = i.name
+        }
+        break
       }
+      name += 1;
     }
 
     let verify = {
@@ -94,7 +98,7 @@ export class api extends plugin {
     let index = Number(e.msg.replace(/^#*[Gg][Tt]使用接口/, "").trim()) - 1
 
     if (!api_list?.[index]?.verifyAddr) return await e.reply("接口不存在", true)
-    if (!api_list?.[index]?.signAddr) await e.reply("签到地址不存在将无法进行签到")
+    if (!api_list?.[index]?.signAddr) e.reply("签到地址不存在将无法进行签到")
     let config = yaml.load(fs.readFileSync(this.configPath + "gt.yaml", "utf8"))
 
     if (api_list[index]?.name) config.name = api_list[index].name
@@ -103,11 +107,11 @@ export class api extends plugin {
     fs.writeFileSync(this.configPath + "gt.yaml", yaml.dump(config))
     let msg = [`已将GT接口替换为接口[${api_list[index]?.name || index + 1}]`]
     let res = await this.checkLink(config.verifyAddr)
-    if (res) {
+    if (res && res !== "超时") {
       msg.push(`接口速度：${res}`)
       msg.push(`请重启云崽后生效`)
     } else {
-      msg.push(`接口无法访问，请切换其他接口`)
+      msg.push(`接口${res ? res : "无法访问"}，请切换其他接口`)
     }
     await e.reply(msg.join("\n"), true)
   }
@@ -131,7 +135,7 @@ export class api extends plugin {
       }
     } catch (error) {
       logger.warn("[GT接口][检查链接是否可访问]", error)
-      if (error.message.includes("AbortError")) {
+      if (error.name === "AbortError") {
         return "超时"
       } else {
         return false
