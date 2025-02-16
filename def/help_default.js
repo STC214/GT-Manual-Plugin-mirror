@@ -85,6 +85,11 @@ export const helpList = [
         icon: 85,
         title: '#GT重连ws',
         desc: '重新连接ws地址'
+      },
+      {
+        icon: 85,
+        title: '#GT接口列表',
+        desc: '获取接口可用性'
       }
     ]
   }
